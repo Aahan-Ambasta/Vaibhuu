@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Vaibhavi | Forever</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@300;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a1a1a; /* Her favorite Black */
+            --accent: #d4af37;  /* Gold */
+            --text: #ffffff;
+            --card-bg: #252525;
+            --transition: all 0.4s ease;
+        }
+
+        .light-mode {
+            --primary: #fffaf5;
+            --accent: #d4a373;
+            --text: #4a4a4a;
+            --card-bg: #ffffff;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background-color: var(--primary);
+            color: var(--text);
+            font-family: 'Montserrat', sans-serif;
+            transition: var(--transition);
+            overflow-x: hidden;
+        }
+
+        /* --- UI Elements --- */
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            background: var(--accent);
+            border: none;
+            padding: 10px;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4.5rem;
+            color: var(--accent);
+            margin-bottom: 10px;
+        }
+
+        /* --- Polaroid "Tap to Reveal" Section --- */
+        .gallery { padding: 20px; }
+        
+        .polaroid {
+            background: white;
+            padding: 15px 15px 40px 15px;
+            margin-bottom: 40px;
+            transform: rotate(-2deg);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            transition: var(--transition);
+            position: relative;
+            cursor: pointer;
+        }
+
+        .polaroid:nth-child(even) { transform: rotate(2deg); }
+
+        .polaroid img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            filter: grayscale(100%) blur(10px); /* Hidden state */
+            transition: 1s ease;
+        }
+
+        .polaroid.revealed img {
+            filter: grayscale(0%) blur(0px);
+        }
+
+        .polaroid::after {
+            content: 'Tap to see memory';
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #888;
+            font-size: 0.7rem;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .polaroid.revealed::after { content: '❤️'; }
+
+        /* --- Gratitude Generator --- */
+        .gratitude-box {
+            background: var(--card-bg);
+            margin: 40px 20px;
+            padding: 40px 20px;
+            border-radius: 30px;
+            text-align: center;
+            border: 1px solid var(--accent);
+        }
+
+        #gratitude-text {
+            font-size: 1.1rem;
+            min-height: 60px;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        .heart-btn {
+            background: none;
+            border: none;
+            font-size: 3rem;
+            cursor: pointer;
+            filter: drop-shadow(0 0 10px var(--accent));
+            animation: pulse 1.5s infinite;
+        }
+
+        /* --- Countdown --- */
+        .countdown-section {
+            padding: 60px 20px;
+            text-align: center;
+            background: rgba(0,0,0,0.2);
+        }
+
+        .timer {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .time-unit {
+            background: var(--accent);
+            color: black;
+            padding: 10px;
+            border-radius: 10px;
+            min-width: 60px;
+        }
+
+        .time-unit span { display: block; font-size: 1.2rem; font-weight: bold; }
+        .time-unit label { font-size: 0.6rem; text-transform: uppercase; }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        footer { padding: 40px; text-align: center; opacity: 0.6; font-size: 0.8rem; }
+
+    </style>
+</head>
+<body>
+
+    <button class="theme-toggle" onclick="toggleTheme()">🌙</button>
+
+    <section class="hero">
+        <p style="letter-spacing: 5px; color: var(--accent);">THE ONE WHO STAYED</p>
+        <h1>Vaibhavi</h1>
+        <p style="max-width: 80%; opacity: 0.8;">In a world of temporary people, you are my constant.</p>
+    </section>
+
+    <section class="gallery">
+        <div class="polaroid" onclick="reveal(this)"><img src="assets/Img1.jpeg"></div>
+        <div class="polaroid" onclick="reveal(this)"><img src="assets/Img2.jpeg"></div>
+        <div class="polaroid" onclick="reveal(this)"><img src="assets/Img3.jpeg"></div>
+        <div class="polaroid" onclick="reveal(this)"><img src="assets/Img4.jpeg"></div>
+        <div class="polaroid" onclick="reveal(this)"><img src="assets/Img5.jpeg"></div>
+    </section>
+
+    <div class="gratitude-box">
+        <p id="gratitude-text">Tap the heart to see why you're the best...</p>
+        <button class="heart-btn" onclick="nextReason()">🖤</button>
+    </div>
+
+    <section class="countdown-section">
+        <h3>Countdown to Vaibhavi's Day</h3>
+        <div class="timer" id="timer">
+            <div class="time-unit"><span id="days">00</span><label>Days</label></div>
+            <div class="time-unit"><span id="hours">00</span><label>Hrs</label></div>
+            <div class="time-unit"><span id="mins">00</span><label>Mins</label></div>
+        </div>
+        <p style="margin-top: 20px; font-size: 0.8rem;">May 29th • Save the Date</p>
+    </section>
+
+    <footer>
+        Designed for a Friendship that never fades.
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <script>
+        // 1. Theme Toggle
+        function toggleTheme() {
+            document.body.classList.toggle('light-mode');
+            const btn = document.querySelector('.theme-toggle');
+            btn.innerHTML = document.body.classList.contains('light-mode') ? '☀️' : '🌙';
+        }
+
+        // 2. Polaroid Reveal
+        function reveal(el) {
+            el.classList.add('revealed');
+            confetti({ particleCount: 30, spread: 50, origin: { y: 0.8 }, colors: ['#d4af37'] });
+        }
+
+        // 3. Gratitude Logic
+        const reasons = [
+            "You stayed when others chose to leave.",
+            "You listen without judging me.",
+            "Your loyalty is actually unmatched.",
+            "You make the bad days feel manageable.",
+            "You're the first person I want to share news with.",
+            "You are simply a pure soul.",
+            "Thanks for being my constant, Vaibhavi."
+        ];
+        let currentIdx = 0;
+        function nextReason() {
+            const textEl = document.getElementById('gratitude-text');
+            textEl.style.opacity = 0;
+            setTimeout(() => {
+                textEl.innerText = reasons[currentIdx];
+                textEl.style.opacity = 1;
+                currentIdx = (currentIdx + 1) % reasons.length;
+            }, 300);
+            confetti({ scalar: 2, shapes: ['heart'], particleCount: 1, colors: ['#ff0000'] });
+        }
+
+        // 4. Birthday Countdown (May 29)
+        function updateTimer() {
+            const now = new Date();
+            let year = now.getFullYear();
+            let bday = new Date(`May 29, ${year} 00:00:00`);
+            
+            if (now > bday) { bday = new Date(`May 29, ${year + 1} 00:00:00`); }
+
+            const diff = bday - now;
+            document.getElementById('days').innerText = Math.floor(diff / (1000 * 60 * 60 * 24));
+            document.getElementById('hours').innerText = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            document.getElementById('mins').innerText = Math.floor((diff / 1000 / 60) % 60);
+        }
+        setInterval(updateTimer, 1000);
+        updateTimer();
+    </script>
+</body>
+</html>
